@@ -2,7 +2,30 @@
 
 All notable changes to KnoxStudio will be documented in this file.
 
-## [Unreleased]
+## [1.7.8] - 2026-12-28
+
+### Knox-Studio
+
+#### Fixed
+- A KnoxStudio Desktop key that was deleted on knoxos.com → API Keys, or replaced by a sign-in on another Mac, is now replaced automatically for chat and every generation path, not only voice. The key is also checked once at launch
+- When the saved sign-in can no longer create a key (access revoked on the website, or expired after 30 days unused), the app signs out locally and says so instead of showing a signed-in account whose requests all fail
+- A disabled or expired key is reported with what to do about it, and two overlapping repairs can no longer invalidate each other's refresh token
+
+#### Changed
+- Production API origin is now `https://api.knoxos.com` (was `api.knoxstudio.ai`, and `api.knox.chat` before it) for every model, OAuth token / userinfo / mint / revoke, and the realtime WebSocket, as Knox products move under one domain. Saved configs that still name either old host are rewritten on load; API keys, paths, and model IDs are unchanged
+- Sign in with KnoxStudio now opens the consent page at `https://knoxos.com/oauth2/authorize` (was `knoxstudio.ai`), and the sign-out hint points to knoxos.com for revoking the device
+- Bundle FFmpeg/FFprobe 9.1
+- Confirmations that delete permanently (chat turns, messages, conversations, sequences, roles, screenplay files) show a red confirm button and keep Cancel focused, so Enter does not delete
+- Debug builds can be driven from a script for UI verification with the `driver` feature
+
+### UI
+
+#### Changed
+- Arrow keys in file trees skip disabled rows
+- The outline on a right-clicked tree row clears when you click another row or outside the tree
+
+#### Fixed
+- Exporting a timeline with animated zoom no longer fails with "Argument list too long" before encoding starts
 
 ## [1.7.7] - 2026-11-18
 
